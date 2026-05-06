@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gui Bodi - Professional Bass Player, Educator, Touring and Recording Musician based in Los Angeles." />
+  <title>Gui Bodi | Professional Bass Player</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #d4af37;
+      --accent-dark: #9c7c20;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      padding: 80px 0;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 32%),
+        linear-gradient(135deg, rgba(255,255,255,0.04), transparent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+    }
+
+    .hero-card .photo-placeholder {
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(212,175,55,0.26), rgba(255,255,255,0.05)),
+        #222631;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 22px;
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .timeline-item .date {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid,
+      .timeline-item,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .contact-box {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a href="#top" class="logo">Gui Bodi</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Professional Bass Player • Educator • Los Angeles</p>
+          <h1>Gui Bodi</h1>
+          <p>
+            Professional bassist, touring musician, recording artist, and educator based in Los Angeles,
+            with experience across country, blues, rock, pop, Latin, funk, and contemporary styles.
+          </p>
+          <div class="buttons">
+            <a class="button primary" href="#contact">Book Gui</a>
+            <a class="button" href="#highlights">View Highlights</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured profile card">
+          <div class="photo-placeholder">
+            Replace this box with your professional photo:<br />
+            <strong>images/gui-bodi.jpg</strong>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>LA</strong><span>Based</span></div>
+            <div class="stat"><strong>5</strong><span>String Bass</span></div>
+            <div class="stat"><strong>Pro</strong><span>Live/Studio</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-intro">
+          Gui Bodi moved to Hollywood to attend Musicians Institute College of Contemporary Music in 2010
+          and has been living in Los Angeles ever since. His work spans live performance, touring,
+          recording, music education, and professional collaborations in the United States and abroad.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Live Performance</h3>
+            <p>Experienced in festivals, theaters, clubs, churches, live TV settings, and professional artist gigs.</p>
+          </article>
+          <article class="card">
+            <h3>Recording</h3>
+            <p>Available for studio bass tracks, remote recording sessions, production support, and arrangement input.</p>
+          </article>
+          <article class="card">
+            <h3>Education</h3>
+            <p>Private lessons, workshops, performance coaching, chart preparation, groove, technique, and style studies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-intro">Professional bass services for artists, bands, producers, schools, churches, and music programs.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Touring & Live Gigs</h3>
+            <ul>
+              <li>Artist support</li>
+              <li>Festival and club dates</li>
+              <li>Chart reading and preparation</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Studio & Remote Bass</h3>
+            <ul>
+              <li>Clean DI bass tracks</li>
+              <li>Genre-appropriate tone and feel</li>
+              <li>Fast turnaround for professional projects</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Lessons & Workshops</h3>
+            <ul>
+              <li>Technique and groove</li>
+              <li>Music notation</li>
+              <li>Real-world performance skills</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="container">
+        <h2 class="section-title">Career Highlights</h2>
+        <p class="section-intro">A few selected professional credits and performance highlights.</p>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="date">2022–Present</div>
+            <div>
+              <h3>Boots In The Park</h3>
+              <p>Performed at multiple editions of the country festival with vocalist Presley Tennant, sharing stages with major country artists.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">2021</div>
+            <div>
+              <h3>Clash Of The Cover Bands</h3>
+              <p>Appeared on the national TV competition on E! Entertainment Television with Fooz Fighters.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">2019</div>
+            <div>
+              <h3>Eric Clapton's Crossroads Guitar Festival</h3>
+              <p>Performed in Dallas with blues guitarist Artur Menezes, alongside a lineup of legendary artists.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="date">2014–2022</div>
+            <div>
+              <h3>Musicians Institute</h3>
+              <p>Worked at Musicians Institute and supported performance-based classes across several departments.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 class="section-title">Let’s work together</h2>
+            <p class="section-intro">For touring, live gigs, recording, lessons, workshops, and music projects, get in touch.</p>
+          </div>
+          <div class="buttons">
+            <a class="button primary" href="mailto:your-email@example.com">Email Gui</a>
+            <a class="button" href="https://instagram.com/your-instagram" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Gui Bodi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
